@@ -132,8 +132,8 @@ def polish_persian(value):
     ]
     for old, new in replacements:
         value = value.replace(old, new)
-    value = re.sub(r"\\s+([،؛:!?؟])", r"\\1", value)
-    value = re.sub(r"([،؛:])(?=\\S)", r"\\1 ", value)
+    value = re.sub(r"\s+([،؛:!?؟])", r"\1", value)
+    value = re.sub(r"([،؛:])(?=\\S)", r"\1 ", value)
     value = re.sub(r"^[«\"'“”]+|[«\"'“”]+$", "", value).strip()
     value = re.sub(r"[.。]+$", "", value).strip()
     return value
@@ -142,8 +142,8 @@ def editorial_headline(value):
     """Turn a translated source title into a concise, publishable Persian headline."""
     title = polish_persian(value)
     # Remove common machine-translation clutter while preserving attribution and facts.
-    title = re.sub(r"\\s+[–—-]\\s*$", "", title)
-    title = re.sub(r"\\s{2,}", " ", title)
+    title = re.sub(r"\s+[–—-]\\s*$", "", title)
+    title = re.sub(r"\s{2,}", " ", title)
     return title
 
 def send_telegram(text, url):
