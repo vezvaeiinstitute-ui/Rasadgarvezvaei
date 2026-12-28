@@ -147,8 +147,8 @@ def persian_quality_ok(value):
     value = clean(value)
     if not value:
         return False
-    persian = len(re.findall(r"[\\u0600-\\u06FF]", value))
-    letters = len(re.findall(r"[A-Za-z\\u0600-\\u06FF]", value))
+    persian = len(re.findall(r"[\u0600-\u06FF]", value))
+    letters = len(re.findall(r"[A-Za-z\u0600-\u06FF]", value))
     if letters == 0 or persian / letters < 0.88:
         return False
     # Reject common machine-translation debris and malformed fragments.
