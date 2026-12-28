@@ -143,6 +143,39 @@ def editorial_headline(value):
     title = re.sub(r"\s{2,}", " ", title)
     return title
 
+def persian_quality_ok(value):
+    value = clean(value)
+    if not value:
+        return False
+    persian = len(re.findall(r"[\\u0600-\\u06FF]", value))
+    letters = len(re.findall(r"[A-Za-z\\u0600-\\u06FF]", value))
+    if letters == 0 or persian / letters < 0.88:
+        return False
+    # Reject common machine-translation debris and malformed fragments.
+    bad = ("به یک", "منجر به شکستگی", "در مواجهه با نابودی", "به جشن گرفته می‌شود",
+           "از او می خواهند تا کار را به پایان برساند")
+    if any(fragment in value for fragment in bad):
+        return False
+    if len(value) > 80 and not re.search(r"[،؛.!؟]", value):
+        return False
+    return True
+
+def strategic_score(title, summary, feed_cfg, config):
+    text = (title + " " + summary).lower()
+    excluded = [x.lower() for x in config.get("exclude_keywords", [])]
+    if any(x in text for x in excluded):
+        return -1
+    terms = [x.lower() for x in config.get("strategic_keywords", config.get("keywords", []))]
+    hits = sum(1 for term in terms if term in text)
+    if hits == 0:
+        return -1
+    source = (feed_cfg.get("source") or "").lower()
+    preferred = ("العهد", "المنار", "المیادین", "المسیره", "النجباء", "صابرین",
+                 "تسنیم", "فارس", "پرس‌تی‌وی", "ایرنا")
+    source_bonus = 2 if any(name in source for name in preferred) else 0
+    region_bonus = 1 if feed_cfg.get("region") in ("آمریکا", "رژیم صهیونیستی", "غرب آسیا") else 0
+    return hits * 3 + source_bonus + region_bonus
+
 def send_telegram(text, url):
     payload = {
         "chat_id": CHAT_ID,
@@ -202,22 +235,27 @@ def main():
 
                 fa_title = editorial_headline(fa_title)
                 fa_summary = polish_persian(fa_summary or "")
-                if len(fa_title) < 12 or len(fa_title) > 240:
+                if len(fa_title) < 18 or len(fa_title) > 180 or not persian_quality_ok(fa_title):
                     print(f"Held low-quality headline: {title[:100]}")
                     continue
-                text = (fa_title + " " + (fa_summary or "")).lower()
-                keywords = [k.lower() for k in CONFIG.get("keywords", [])]
-                matched = any(k in text for k in keywords)
-                candidates.append((0 if matched else 1, uid, fa_title, fa_summary or "", link,
+                if fa_summary and not persian_quality_ok(fa_summary):
+                    print(f"Held low-quality summary: {title[:100]}")
+                    continue
+                score = strategic_score(fa_title, fa_summary or "", feed_cfg, CONFIG)
+                if score < 0:
+                    print(f"Held non-strategic item: {title[:100]}")
+                    continue
+                published_ts = time.mktime(published) if published else 0
+                candidates.append((-score, -published_ts, uid, fa_title, fa_summary or "", link,
                                    feed_cfg.get("region", "جهان"),
                                    feed_cfg.get("topic", "بین‌الملل")))
         except Exception as exc:
             print(f"Feed error ({feed_cfg.get('url', 'unknown')}): {exc}")
 
-    candidates.sort(key=lambda x: (x[0], x[1]))
-    limit = int(CONFIG.get("max_items_per_run", 12))
+    candidates.sort(key=lambda x: (x[0], x[1], x[2]))
+    limit = int(CONFIG.get("max_items_per_run", 6))
     published_ids = []
-    for _, uid, title, summary, link, region, topic in candidates[:limit]:
+    for _, _, uid, title, summary, link, region, topic in candidates[:limit]:
         body = summary[:850] if summary else title
         message = (
             f"🌐 رصد خبر | {html.escape(region)} | {html.escape(topic)}\n"
