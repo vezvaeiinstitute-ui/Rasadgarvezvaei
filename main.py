@@ -111,6 +111,41 @@ def translate_to_persian(value, source_code):
         return None
     return translated
 
+def polish_persian(value):
+    """Lightweight Persian copy-editing without changing the reported facts."""
+    value = clean(value)
+    replacements = [
+        ("به اشتراک گذاشته شده توسط", "منتشرشده از سوی"),
+        ("عکس های", "تصاویر"),
+        ("عکس‌های", "تصاویر"),
+        ("هواپیماهای بدون سرنشین", "پهپادها"),
+        ("ایالات متحده", "آمریکا"),
+        ("رژیم اسرائیل", "رژیم صهیونیستی"),
+        ("می کنند", "می‌کنند"),
+        ("می کند", "می‌کند"),
+        ("می شود", "می‌شود"),
+        ("می شوند", "می‌شوند"),
+        ("نمی کند", "نمی‌کند"),
+        ("نمی شود", "نمی‌شود"),
+        ("خواهد شد", "خواهد شد"),
+        ("،", "،"),
+    ]
+    for old, new in replacements:
+        value = value.replace(old, new)
+    value = re.sub(r"\\s+([،؛:!?؟])", r"\\1", value)
+    value = re.sub(r"([،؛:])(?=\\S)", r"\\1 ", value)
+    value = re.sub(r"^[«\"'“”]+|[«\"'“”]+$", "", value).strip()
+    value = re.sub(r"[.。]+$", "", value).strip()
+    return value
+
+def editorial_headline(value):
+    """Turn a translated source title into a concise, publishable Persian headline."""
+    title = polish_persian(value)
+    # Remove common machine-translation clutter while preserving attribution and facts.
+    title = re.sub(r"\\s+[–—-]\\s*$", "", title)
+    title = re.sub(r"\\s{2,}", " ", title)
+    return title
+
 def send_telegram(text, url):
     payload = {
         "chat_id": CHAT_ID,
@@ -164,7 +199,7 @@ def main():
                     print(f"Held untranslated item: {title[:100]}")
                     continue
 
-                text = (fa_title + " " + (fa_summary or "")).lower()
+                fa_title = editorial_headline(fa_title)\n                fa_summary = polish_persian(fa_summary or "")\n                if len(fa_title) < 12 or len(fa_title) > 240:\n                    print(f"Held low-quality headline: {title[:100]}")\n                    continue\n                text = (fa_title + " " + (fa_summary or "")).lower()
                 keywords = [k.lower() for k in CONFIG.get("keywords", [])]
                 matched = any(k in text for k in keywords)
                 candidates.append((0 if matched else 1, uid, fa_title, fa_summary or "", link,
