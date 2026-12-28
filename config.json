@@ -185,6 +185,118 @@
       "url": "https://www.al-monitor.com/rss",
       "source": "المونیتور",
       "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
+      "source": "نیویورک‌تایمز",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://feeds.npr.org/1001/rss.xml",
+      "source": "ان‌پی‌آر",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://abcnews.com/abcnews/topstories",
+      "source": "ای‌بی‌سی نیوز",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://www.cbsnews.com/latest/rss/main",
+      "source": "سی‌بی‌اس نیوز",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+      "source": "ان‌بی‌سی نیوز",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
+      "source": "فاکس‌نیوز",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://api.axios.com/feed/",
+      "source": "آکسیوس",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "source": "پولیتیکو",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://feeds.washingtonpost.com/rss/politics",
+      "source": "واشنگتن‌پست",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://news.google.com/rss/search?q=site%3Aapnews.com&hl=en-US&gl=US&ceid=US%3Aen",
+      "source": "آسوشیتدپرس",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.jpost.com/rss/rssfeedsisraelnews.aspx",
+      "source": "جروزالم‌پست",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.haaretz.com/srv/israel-news-rss",
+      "source": "هاآرتص",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.timesofisrael.com/feed/",
+      "source": "تایمز آو اسرائیل",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.israelnationalnews.com/Rss.aspx",
+      "source": "آروتز شوا / اسرائیل نشنال نیوز",
+      "enabled": true
     }
   ],
   "keywords": [
