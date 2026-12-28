@@ -35,30 +35,6 @@
       "enabled": true
     },
     {
-      "region": "غرب آسیا",
-      "topic": "تحولات منطقه",
-      "language": "ar",
-      "url": "https://news.google.com/rss/search?q=site%3Aalmayadeen.net&hl=ar&gl=LB&ceid=LB%3Aar",
-      "source": "المیادین",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "تحولات منطقه",
-      "language": "ar",
-      "url": "https://news.google.com/rss/search?q=site%3Aalmanar.com.lb&hl=ar&gl=LB&ceid=LB%3Aar",
-      "source": "المنار",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "تحولات منطقه",
-      "language": "ar",
-      "url": "https://news.google.com/rss/search?q=site%3Aalmasirah.net&hl=ar&gl=YE&ceid=YE%3Aar",
-      "source": "المسیره",
-      "enabled": true
-    },
-    {
       "region": "ایران",
       "topic": "سیاست و امنیت",
       "language": "fa",
@@ -192,6 +168,22 @@
       "language": "en",
       "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
       "source": "بی‌بی‌سی",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "en",
+      "url": "https://www.middleeasteye.net/rss",
+      "source": "میدل‌ایست‌آی",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "en",
+      "url": "https://www.al-monitor.com/rss",
+      "source": "المونیتور",
       "enabled": true
     }
   ],
