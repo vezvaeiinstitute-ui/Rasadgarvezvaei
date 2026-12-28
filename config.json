@@ -377,6 +377,38 @@
       "url": "https://news.google.com/rss/search?q=site%3Aalmasirah.net.ye&hl=ar&gl=YE&ceid=YE%3Aar",
       "source": "المسیره؛ نمایه اخبار گوگل",
       "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "محور مقاومت و تحولات منطقه",
+      "language": "ar",
+      "url": "https://www.alahednews.com.lb/rss",
+      "source": "العهد",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "محور مقاومت و تحولات منطقه",
+      "language": "ar",
+      "url": "https://www.almanar.com.lb/rss",
+      "source": "المنار",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "محور مقاومت و تحولات منطقه",
+      "language": "ar",
+      "url": "https://www.alnujaba.com/rss",
+      "source": "النجباء",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "محور مقاومت و تحولات منطقه",
+      "language": "ar",
+      "url": "https://www.saberin.news/feed/",
+      "source": "صابرین‌نیوز",
+      "enabled": true
     }
   ],
   "keywords": [
