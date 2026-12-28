@@ -25,7 +25,7 @@ PACKAGE_INDEX_UPDATED = False
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", str(value or ""))
     value = html.unescape(value)
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 def load_state():
     try:
@@ -91,15 +91,15 @@ def translate_to_persian(value, source_code):
     translated = clean(translator.translate(value))
     if not translated:
         return None
-    # Fail closed: never publish untranslated Latin/Arabic source text as Persian.
-    if re.search(r"[A-Za-z\\u0600-\\u06FF]", translated) and not re.search(r"[\\u0600-\\u06FF]", translated):
+    # Hold items that appear not to have been translated.
+    if re.search(r"[A-Za-z]", translated):
         return None
     return translated
 
 def send_telegram(text, url):
     payload = {
         "chat_id": CHAT_ID,
-        "text": text + "\\n\\n<a href=\\"" + html.escape(url, quote=True) + "\\">مشاهده گزارش اصلی</a>\\n#رصد_پویا",
+        "text": text + "\n\n<a href=\"" + html.escape(url, quote=True) + "\">مشاهده گزارش اصلی</a>\n#رصد_پویا",
         "parse_mode": "HTML",
         "disable_web_page_preview": False
     }
@@ -142,12 +142,13 @@ def main():
                     published_ts = time.mktime(published)
                     if now - published_ts > max_age:
                         continue
-                # Translate before keyword ranking so Persian editorial terms work.
+
                 fa_title = translate_to_persian(title, source_code)
                 fa_summary = translate_to_persian(summary, source_code) if summary else ""
                 if fa_title is None or (summary and fa_summary is None):
                     print(f"Held untranslated item: {title[:100]}")
                     continue
+
                 text = (fa_title + " " + (fa_summary or "")).lower()
                 keywords = [k.lower() for k in CONFIG.get("keywords", [])]
                 matched = any(k in text for k in keywords)
@@ -163,8 +164,8 @@ def main():
     for _, uid, title, summary, link, region, topic in candidates[:limit]:
         body = summary[:850] if summary else title
         message = (
-            f"🌐 رصد خبر | {html.escape(region)} | {html.escape(topic)}\\n"
-            f"<b>{html.escape(title)}</b>\\n\\n"
+            f"🌐 رصد خبر | {html.escape(region)} | {html.escape(topic)}\n"
+            f"<b>{html.escape(title)}</b>\n\n"
             f"{html.escape(body)}"
         )
         try:
