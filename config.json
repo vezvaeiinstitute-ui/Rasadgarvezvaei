@@ -5,24 +5,28 @@
     {
       "region": "غرب آسیا",
       "topic": "تحولات منطقه",
+      "language": "ar",
       "url": "https://www.aljazeera.net/aljazeera/rss",
       "enabled": true
     },
     {
       "region": "اروپا",
       "topic": "بین‌الملل",
+      "language": "en",
       "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
       "enabled": true
     },
     {
       "region": "آمریکا",
       "topic": "سیاست و امنیت",
+      "language": "en",
       "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
       "enabled": true
     },
     {
       "region": "چین",
       "topic": "بین‌الملل",
+      "language": "en",
       "url": "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
       "enabled": true
     }
