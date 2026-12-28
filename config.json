@@ -297,6 +297,86 @@
       "url": "https://www.israelnationalnews.com/Rss.aspx",
       "source": "آروتز شوا / اسرائیل نشنال نیوز",
       "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.i24news.tv/en/rss",
+      "source": "آی۲۴ نیوز",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.israelhayom.com/feed/",
+      "source": "اسرائیل هیوم",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://worldisraelnews.com/feed/",
+      "source": "ورلد اسرائیل نیوز",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://israelnewsagency.com/feed/",
+      "source": "اسرائیل نیوز ایجنسی",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "تحولات امنیتی و جنگ غزه",
+      "language": "en",
+      "url": "https://www.jpost.com/rss/rssfeedsheadlines.aspx",
+      "source": "جروزالم‌پست؛ اخبار فوری",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "تحولات امنیتی و جنگ غزه",
+      "language": "en",
+      "url": "https://www.jpost.com/rss/israel-hamas-war",
+      "source": "جروزالم‌پست؛ جنگ غزه",
+      "enabled": true
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "تحولات امنیتی و جنگ غزه",
+      "language": "en",
+      "url": "https://rsshub.app/apnews/topics/israel-hamas-war",
+      "source": "آسوشیتدپرس؛ پرونده اسرائیل و غزه",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "رسانه‌های محور مقاومت",
+      "language": "en",
+      "url": "https://english.almayadeen.net/shortnews/rss",
+      "source": "المیادین انگلیسی",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "رسانه‌های محور مقاومت",
+      "language": "en",
+      "url": "https://alalam.ir/rss",
+      "source": "شبکه العالم",
+      "enabled": true
+    },
+    {
+      "region": "یمن",
+      "topic": "رسانه‌های محور مقاومت",
+      "language": "ar",
+      "url": "https://news.google.com/rss/search?q=site%3Aalmasirah.net.ye&hl=ar&gl=YE&ceid=YE%3Aar",
+      "source": "المسیره؛ نمایه اخبار گوگل",
+      "enabled": true
     }
   ],
   "keywords": [
