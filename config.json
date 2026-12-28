@@ -7,13 +7,95 @@
       "topic": "تحولات منطقه",
       "language": "ar",
       "url": "https://www.aljazeera.net/aljazeera/rss",
+      "source": "الجزیره",
       "enabled": true
     },
     {
-      "region": "اروپا",
-      "topic": "بین‌الملل",
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
       "language": "en",
-      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "source": "الجزیره انگلیسی",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "en",
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+      "source": "بی‌بی‌سی",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "en",
+      "url": "https://www.presstv.ir/rss",
+      "source": "پرس‌تی‌وی",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "ar",
+      "url": "https://news.google.com/rss/search?q=site%3Aalmayadeen.net&hl=ar&gl=LB&ceid=LB%3Aar",
+      "source": "المیادین",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "ar",
+      "url": "https://news.google.com/rss/search?q=site%3Aalmanar.com.lb&hl=ar&gl=LB&ceid=LB%3Aar",
+      "source": "المنار",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "ar",
+      "url": "https://news.google.com/rss/search?q=site%3Aalmasirah.net&hl=ar&gl=YE&ceid=YE%3Aar",
+      "source": "المسیره",
+      "enabled": true
+    },
+    {
+      "region": "ایران",
+      "topic": "سیاست و امنیت",
+      "language": "fa",
+      "url": "https://www.tasnimnews.com/fa/rss/feed/0/8/0/%D9%85%D9%87%D9%85%D8%AA%D8%B1%DB%8C%D9%86-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%AA%D8%B3%D9%86%DB%8C%D9%85",
+      "source": "تسنیم",
+      "enabled": true
+    },
+    {
+      "region": "ایران",
+      "topic": "سیاست و امنیت",
+      "language": "fa",
+      "url": "https://www.irna.ir/rss",
+      "source": "ایرنا",
+      "enabled": true
+    },
+    {
+      "region": "ایران",
+      "topic": "سیاست و امنیت",
+      "language": "fa",
+      "url": "https://www.mehrnews.com/rss",
+      "source": "مهر",
+      "enabled": true
+    },
+    {
+      "region": "ایران",
+      "topic": "سیاست و امنیت",
+      "language": "fa",
+      "url": "https://www.yjc.ir/fa/rss/allnews",
+      "source": "باشگاه خبرنگاران جوان",
+      "enabled": true
+    },
+    {
+      "region": "ایران",
+      "topic": "سیاست و امنیت",
+      "language": "fa",
+      "url": "https://www.farsnews.ir/rss",
+      "source": "فارس",
       "enabled": true
     },
     {
@@ -21,19 +103,122 @@
       "topic": "سیاست و امنیت",
       "language": "en",
       "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+      "source": "بی‌بی‌سی",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست و امنیت",
+      "language": "en",
+      "url": "https://news.google.com/rss/search?q=site%3Areuters.com%2Fworld%2Fus&hl=en-US&gl=US&ceid=US%3Aen",
+      "source": "رویترز از طریق گوگل‌نیوز",
+      "enabled": true
+    },
+    {
+      "region": "اروپا",
+      "topic": "سیاست و امنیت",
+      "language": "en",
+      "url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
+      "source": "بی‌بی‌سی",
+      "enabled": true
+    },
+    {
+      "region": "اروپا",
+      "topic": "سیاست و امنیت",
+      "language": "en",
+      "url": "https://www.france24.com/en/rss",
+      "source": "فرانس۲۴",
+      "enabled": true
+    },
+    {
+      "region": "اروپا",
+      "topic": "سیاست و امنیت",
+      "language": "en",
+      "url": "https://rss.dw.com/rdf/rss-en-all",
+      "source": "دویچه‌وله",
       "enabled": true
     },
     {
       "region": "چین",
+      "topic": "سیاست و اقتصاد",
+      "language": "en",
+      "url": "https://www.chinadaily.com.cn/rss/world_rss.xml",
+      "source": "چاینا دیلی",
+      "enabled": true
+    },
+    {
+      "region": "چین",
+      "topic": "سیاست و اقتصاد",
+      "language": "en",
+      "url": "https://english.news.cn/rss/worldrss.xml",
+      "source": "شینهوا",
+      "enabled": true
+    },
+    {
+      "region": "روسیه",
+      "topic": "سیاست و امنیت",
+      "language": "en",
+      "url": "https://tass.com/rss/v2.xml",
+      "source": "تاس",
+      "enabled": true
+    },
+    {
+      "region": "آفریقا",
+      "topic": "تحولات قاره",
+      "language": "en",
+      "url": "https://allafrica.com/tools/headlines/rdf/world/headlines.rdf",
+      "source": "آل‌افریقا",
+      "enabled": true
+    },
+    {
+      "region": "آمریکای لاتین",
+      "topic": "تحولات قاره",
+      "language": "en",
+      "url": "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml",
+      "source": "بی‌بی‌سی",
+      "enabled": true
+    },
+    {
+      "region": "سازمان‌های بین‌المللی",
+      "topic": "دیپلماسی و سازمان‌های بین‌المللی",
+      "language": "en",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "source": "سازمان ملل",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
       "topic": "بین‌الملل",
       "language": "en",
-      "url": "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "source": "بی‌بی‌سی",
       "enabled": true
     }
   ],
   "keywords": [
-    "اسرائیل", "رژیم صهیونیستی", "غزه", "فلسطین", "لبنان", "حزب‌الله",
-    "ایران", "آمریکا", "تحریم", "ناتو", "اوکراین", "روسیه", "چین",
-    "یمن", "عراق", "سوریه", "مقاومت", "جنگ", "موشک", "امنیت"
+    "رژیم صهیونیستی",
+    "اسرائیل",
+    "غزه",
+    "فلسطین",
+    "لبنان",
+    "حزب‌الله",
+    "ایران",
+    "آمریکا",
+    "تحریم",
+    "ناتو",
+    "اوکراین",
+    "روسیه",
+    "چین",
+    "یمن",
+    "عراق",
+    "سوریه",
+    "مقاومت",
+    "جنگ",
+    "موشک",
+    "امنیت",
+    "کوبا",
+    "آفریقا",
+    "آمریکای لاتین",
+    "سازمان ملل"
   ]
 }
