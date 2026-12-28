@@ -1,0 +1,35 @@
+{
+  "max_items_per_run": 12,
+  "max_age_hours": 36,
+  "feeds": [
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "url": "https://www.aljazeera.net/aljazeera/rss",
+      "enabled": true
+    },
+    {
+      "region": "اروپا",
+      "topic": "بین‌الملل",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "enabled": true
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست و امنیت",
+      "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+      "enabled": true
+    },
+    {
+      "region": "چین",
+      "topic": "بین‌الملل",
+      "url": "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
+      "enabled": true
+    }
+  ],
+  "keywords": [
+    "اسرائیل", "رژیم صهیونیستی", "غزه", "فلسطین", "لبنان", "حزب‌الله",
+    "ایران", "آمریکا", "تحریم", "ناتو", "اوکراین", "روسیه", "چین",
+    "یمن", "عراق", "سوریه", "مقاومت", "جنگ", "موشک", "امنیت"
+  ]
+}
