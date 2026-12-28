@@ -65,13 +65,28 @@ def get_translator(source_code):
     available = argostranslate.package.get_available_packages()
     package = next((p for p in available
                     if p.from_code == source_code and p.to_code == "fa"), None)
-    if package is None:
+
+    if package is not None:
+        argostranslate.package.install_from_path(package.download())
+    elif source_code == "ar":
+        # No direct Arabic->Persian package is listed; use Argos' offline pivot via English.
+        for from_code, to_code in (("ar", "en"), ("en", "fa")):
+            pivot_package = next((p for p in available
+                                  if p.from_code == from_code and p.to_code == to_code), None)
+            if pivot_package is None:
+                print(f"Missing offline translation package: {from_code}->{to_code}")
+                TRANSLATORS[source_code] = None
+                return None
+            installed = argostranslate.translate.get_installed_languages()
+            from_installed = next((lang for lang in installed if lang.code == from_code), None)
+            to_installed = next((lang for lang in installed if lang.code == to_code), None)
+            if not (from_installed and to_installed and from_installed.get_translation(to_installed)):
+                argostranslate.package.install_from_path(pivot_package.download())
+    else:
         print(f"No offline translation model available for {source_code}->fa; item will be held.")
         TRANSLATORS[source_code] = None
         return None
 
-    package_path = package.download()
-    argostranslate.package.install_from_path(package_path)
     languages = argostranslate.translate.get_installed_languages()
     source = next((lang for lang in languages if lang.code == source_code), None)
     target = next((lang for lang in languages if lang.code == "fa"), None)
