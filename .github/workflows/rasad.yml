@@ -1,0 +1,41 @@
+name: Rasad Pouya
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rasad-pouya
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Restore sent-item history
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: rasad-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            rasad-state-
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Collect and publish
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py
+      - name: Save sent-item history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: rasad-state-${{ github.run_id }}-${{ github.run_attempt }}
