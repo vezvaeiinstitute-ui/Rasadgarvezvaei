@@ -166,6 +166,7 @@ def main():
 
     sent = load_state()
     candidates = []
+    seen_links = set()
     now = time.time()
     max_age = int(CONFIG.get("max_age_hours", 36)) * 3600
 
@@ -184,6 +185,9 @@ def main():
                 link = entry.get("link", "")
                 if not title or not link.startswith(("http://", "https://")):
                     continue
+                if link in seen_links:
+                    continue
+                seen_links.add(link)
                 published = entry.get("published_parsed") or entry.get("updated_parsed")
                 if published:
                     published_ts = time.mktime(published)
