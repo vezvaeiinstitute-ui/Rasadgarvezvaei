@@ -177,9 +177,10 @@ def channel_address():
     return f"@{username}" if username else None
 
 def send_telegram(title, lead, address):
-    message = f"<b>{html.escape(title)}</b>"
+    # Telegram HTML formatting: bold headline, marked lead, and channel handle.
+    message = f"🔺️ <b>{html.escape(title)}</b>"
     if lead:
-        message += "\n\n" + html.escape(lead)
+        message += "\n\n▫️ " + html.escape(lead)
     if address:
         message += "\n\n" + html.escape(address)
     payload = {
@@ -197,7 +198,6 @@ def send_telegram(title, lead, address):
     result = response.json()
     if not result.get("ok"):
         raise RuntimeError("Telegram API rejected the message")
-
 def main():
     if not TOKEN or not CHAT_ID:
         raise RuntimeError("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID repository secrets")
