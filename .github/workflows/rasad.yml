@@ -19,11 +19,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Restore translation model cache
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.local/share/argos-translate
-          key: argos-en-fa-ar-fa-v1
       - name: Restore sent-item history
         uses: actions/cache/restore@v4
         with:
@@ -33,17 +28,11 @@ jobs:
             rasad-state-
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Collect, translate and publish in Persian
+      - name: Collect and publish Persian-language sources
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python main.py
-      - name: Save translation model cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.local/share/argos-translate
-          key: argos-en-fa-ar-fa-v1
       - name: Save sent-item history
         if: always()
         uses: actions/cache/save@v4
