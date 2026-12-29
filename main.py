@@ -270,8 +270,5 @@ def main():
             raise
 
     save_state(sent.union(published_ids))
-    print(f"Finished. New Persian posts: {len(published_ids)}; candidates: {len(candidates)}")
-    print(f"Verification-only feeds configured: {len(CONFIG.get('verification_feeds', []))}; automatic cross-source verification is not enabled.")
-
-if __name__ == "__main__":
+    print(f"Finished. New Persian posts: {len(published_ids)}; candidates: {len(candidates)}")if __name__ == "__main__":
     main()
