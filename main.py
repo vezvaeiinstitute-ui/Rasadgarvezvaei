@@ -1,4 +1,6 @@
 import hashlib
+import difflib
+import unicodedata
 import html
 import json
 import os
@@ -39,6 +41,31 @@ def item_id(entry):
         entry.get("title", "") + entry.get("published", "")
     )
     return hashlib.sha256(str(raw).encode("utf-8")).hexdigest()
+
+def normalize_headline(value):
+    value = unicodedata.normalize("NFKC", clean(value)).lower()
+    value = value.replace("ي", "ی").replace("ك", "ک")
+    value = re.sub(r"[\u064b-\u065f\u0670]", "", value)
+    value = re.sub(r"[^\w\u0600-\u06FF ]", " ", value)
+    value = re.sub(r"\s+", " ", value).strip()
+    return value
+
+def duplicate_headline(value, previous_titles):
+    normalized = normalize_headline(value)
+    if not normalized:
+        return True
+    words = set(normalized.split())
+    for previous in previous_titles:
+        if normalized == previous:
+            return True
+        old_words = set(previous.split())
+        if not words or not old_words:
+            continue
+        sequence_ratio = difflib.SequenceMatcher(None, normalized, previous).ratio()
+        overlap = len(words & old_words) / max(1, min(len(words), len(old_words)))
+        if sequence_ratio >= 0.88 or (overlap >= 0.82 and sequence_ratio >= 0.76):
+            return True
+    return False
 
 def polish_persian(value):
     """Lightweight Persian copy-editing without changing the reported facts."""
@@ -127,12 +154,30 @@ def strategic_score(title, summary, feed_cfg, config):
     region_bonus = 1 if feed_cfg.get("region") in ("آمریکا", "رژیم صهیونیستی", "غرب آسیا") else 0
     return hits * 3 + source_bonus + region_bonus
 
-def send_telegram(text, url):
+def channel_address():
+    response = SESSION.get(
+        f"https://api.telegram.org/bot{TOKEN}/getChat",
+        params={"chat_id": CHAT_ID},
+        timeout=20
+    )
+    response.raise_for_status()
+    result = response.json()
+    if not result.get("ok"):
+        raise RuntimeError("Telegram getChat failed")
+    username = result.get("result", {}).get("username")
+    return f"@{username}" if username else None
+
+def send_telegram(title, lead, address):
+    message = f"<b>{html.escape(title)}</b>"
+    if lead:
+        message += "\\n\\n" + html.escape(lead)
+    if address:
+        message += "\\n\\n" + html.escape(address)
     payload = {
         "chat_id": CHAT_ID,
-        "text": text + "\n\n<a href=\"" + html.escape(url, quote=True) + "\">مشاهده گزارش اصلی</a>\n#رصد_پویا",
+        "text": message,
         "parse_mode": "HTML",
-        "disable_web_page_preview": False
+        "disable_web_page_preview": True
     }
     response = SESSION.post(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
@@ -151,6 +196,7 @@ def main():
     sent = load_state()
     candidates = []
     seen_links = set()
+    known_titles = [value[len("headline:"):] for value in sent if value.startswith("headline:")]
     now = time.time()
     max_age = int(CONFIG.get("max_age_hours", 36)) * 3600
 
@@ -192,6 +238,11 @@ def main():
                 if fa_summary and not persian_quality_ok(fa_summary):
                     print(f"Held low-quality summary: {title[:100]}")
                     continue
+                normalized_title = normalize_headline(fa_title)
+                if duplicate_headline(fa_title, known_titles):
+                    print(f"Skipped duplicate headline: {fa_title[:100]}")
+                    continue
+                known_titles.append(normalized_title)
                 score = strategic_score(fa_title, fa_summary or "", feed_cfg, CONFIG)
                 if score < 0:
                     print(f"Held non-strategic item: {title[:100]}")
@@ -206,16 +257,14 @@ def main():
     candidates.sort(key=lambda x: (x[0], x[1], x[2]))
     limit = int(CONFIG.get("max_items_per_run", 6))
     published_ids = []
+    address = channel_address()
+    if not address:
+        print("Warning: this Telegram channel has no public username; channel address omitted.")
     for _, _, uid, title, summary, link, region, topic in candidates[:limit]:
-        body = summary[:850] if summary else title
-        message = (
-            f"🌐 رصد خبر | {html.escape(region)} | {html.escape(topic)}\n"
-            f"<b>{html.escape(title)}</b>\n\n"
-            f"{html.escape(body)}"
-        )
+        lead = summary[:850].strip() if summary else ""
         try:
-            send_telegram(message, link)
-            published_ids.append(uid)
+            send_telegram(title, lead, address)
+            published_ids.extend([uid, "headline:" + normalize_headline(title)])
             print(f"Published Persian: {title}")
             time.sleep(1.2)
         except Exception as exc:
