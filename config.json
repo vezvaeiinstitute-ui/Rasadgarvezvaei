@@ -3,367 +3,111 @@
   "max_age_hours": 36,
   "feeds": [
     {
-      "region": "غرب آسیا",
-      "topic": "تحولات منطقه",
-      "language": "ar",
-      "url": "https://www.aljazeera.net/aljazeera/rss",
-      "source": "الجزیره",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "تحولات منطقه",
-      "language": "en",
-      "url": "https://www.aljazeera.com/xml/rss/all.xml",
-      "source": "الجزیره انگلیسی",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "تحولات منطقه",
-      "language": "en",
-      "url": "https://www.presstv.ir/rss",
-      "source": "پرس‌تی‌وی",
-      "enabled": true
-    },
-    {
-      "region": "ایران",
-      "topic": "سیاست و امنیت",
+      "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
       "language": "fa",
       "url": "https://www.tasnimnews.com/fa/rss/feed/0/8/0/%D9%85%D9%87%D9%85%D8%AA%D8%B1%DB%8C%D9%86-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%AA%D8%B3%D9%86%DB%8C%D9%85",
       "source": "تسنیم",
       "enabled": true
     },
     {
-      "region": "ایران",
-      "topic": "سیاست و امنیت",
+      "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
       "language": "fa",
-      "url": "https://www.irna.ir/rss",
+      "url": "https://www.irna.ir/rss/tp/20",
       "source": "ایرنا",
       "enabled": true
     },
     {
-      "region": "ایران",
-      "topic": "سیاست و امنیت",
+      "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
       "language": "fa",
       "url": "https://www.mehrnews.com/rss",
       "source": "مهر",
       "enabled": true
     },
     {
-      "region": "ایران",
-      "topic": "سیاست و امنیت",
+      "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
       "language": "fa",
       "url": "https://www.yjc.ir/fa/rss/allnews",
       "source": "باشگاه خبرنگاران جوان",
       "enabled": true
     },
     {
-      "region": "ایران",
-      "topic": "سیاست و امنیت",
+      "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
       "language": "fa",
       "url": "https://www.farsnews.ir/rss",
       "source": "فارس",
       "enabled": true
     },
     {
-      "region": "آمریکا",
-      "topic": "سیاست و امنیت",
-      "language": "en",
-      "url": "https://news.google.com/rss/search?q=site%3Areuters.com%2Fworld%2Fus&hl=en-US&gl=US&ceid=US%3Aen",
-      "source": "رویترز از طریق گوگل‌نیوز",
-      "enabled": true
-    },
-    {
-      "region": "اروپا",
-      "topic": "سیاست و امنیت",
-      "language": "en",
-      "url": "https://www.france24.com/en/rss",
-      "source": "فرانس۲۴",
-      "enabled": true
-    },
-    {
-      "region": "چین",
-      "topic": "سیاست و اقتصاد",
-      "language": "en",
-      "url": "https://www.chinadaily.com.cn/rss/world_rss.xml",
-      "source": "چاینا دیلی",
-      "enabled": true
-    },
-    {
-      "region": "چین",
-      "topic": "سیاست و اقتصاد",
-      "language": "en",
-      "url": "https://english.news.cn/rss/worldrss.xml",
-      "source": "شینهوا",
-      "enabled": true
-    },
-    {
-      "region": "روسیه",
-      "topic": "سیاست و امنیت",
-      "language": "en",
-      "url": "https://tass.com/rss/v2.xml",
-      "source": "تاس",
-      "enabled": true
-    },
-    {
-      "region": "آفریقا",
-      "topic": "تحولات قاره",
-      "language": "en",
-      "url": "https://allafrica.com/tools/headlines/rdf/world/headlines.rdf",
-      "source": "آل‌افریقا",
-      "enabled": true
-    },
-    {
-      "region": "سازمان‌های بین‌المللی",
-      "topic": "دیپلماسی و سازمان‌های بین‌المللی",
-      "language": "en",
-      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
-      "source": "سازمان ملل",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "تحولات منطقه",
-      "language": "en",
-      "url": "https://www.middleeasteye.net/rss",
-      "source": "میدل‌ایست‌آی",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "تحولات منطقه",
-      "language": "en",
-      "url": "https://www.al-monitor.com/rss",
-      "source": "المونیتور",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
-      "source": "نیویورک‌تایمز",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://feeds.npr.org/1001/rss.xml",
-      "source": "ان‌پی‌آر",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://abcnews.com/abcnews/topstories",
-      "source": "ای‌بی‌سی نیوز",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://www.cbsnews.com/latest/rss/main",
-      "source": "سی‌بی‌اس نیوز",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://feeds.nbcnews.com/nbcnews/public/news",
-      "source": "ان‌بی‌سی نیوز",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
-      "source": "فاکس‌نیوز",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://api.axios.com/feed/",
-      "source": "آکسیوس",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://rss.politico.com/politics-news.xml",
-      "source": "پولیتیکو",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://feeds.washingtonpost.com/rss/politics",
-      "source": "واشنگتن‌پست",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست داخلی و خارجی آمریکا",
-      "language": "en",
-      "url": "https://news.google.com/rss/search?q=site%3Aapnews.com&hl=en-US&gl=US&ceid=US%3Aen",
-      "source": "آسوشیتدپرس",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "سیاست و امنیت داخلی",
-      "language": "en",
-      "url": "https://www.jpost.com/rss/rssfeedsisraelnews.aspx",
-      "source": "جروزالم‌پست",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "سیاست و امنیت داخلی",
-      "language": "en",
-      "url": "https://www.haaretz.com/srv/israel-news-rss",
-      "source": "هاآرتص",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "سیاست و امنیت داخلی",
-      "language": "en",
-      "url": "https://www.timesofisrael.com/feed/",
-      "source": "تایمز آو اسرائیل",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "سیاست و امنیت داخلی",
-      "language": "en",
-      "url": "https://www.israelnationalnews.com/Rss.aspx",
-      "source": "آروتز شوا / اسرائیل نشنال نیوز",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "سیاست و امنیت داخلی",
-      "language": "en",
-      "url": "https://www.i24news.tv/en/rss",
-      "source": "آی۲۴ نیوز",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "سیاست و امنیت داخلی",
-      "language": "en",
-      "url": "https://www.israelhayom.com/feed/",
-      "source": "اسرائیل هیوم",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "سیاست و امنیت داخلی",
-      "language": "en",
-      "url": "https://worldisraelnews.com/feed/",
-      "source": "ورلد اسرائیل نیوز",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "سیاست و امنیت داخلی",
-      "language": "en",
-      "url": "https://israelnewsagency.com/feed/",
-      "source": "اسرائیل نیوز ایجنسی",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "تحولات امنیتی و جنگ غزه",
-      "language": "en",
-      "url": "https://www.jpost.com/rss/rssfeedsheadlines.aspx",
-      "source": "جروزالم‌پست؛ اخبار فوری",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "تحولات امنیتی و جنگ غزه",
-      "language": "en",
-      "url": "https://www.jpost.com/rss/israel-hamas-war",
-      "source": "جروزالم‌پست؛ جنگ غزه",
-      "enabled": true
-    },
-    {
-      "region": "رژیم صهیونیستی",
-      "topic": "تحولات امنیتی و جنگ غزه",
-      "language": "en",
-      "url": "https://rsshub.app/apnews/topics/israel-hamas-war",
-      "source": "آسوشیتدپرس؛ پرونده اسرائیل و غزه",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "رسانه‌های محور مقاومت",
-      "language": "en",
-      "url": "https://english.almayadeen.net/shortnews/rss",
-      "source": "المیادین انگلیسی",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "رسانه‌های محور مقاومت",
-      "language": "en",
-      "url": "https://alalam.ir/rss",
-      "source": "شبکه العالم",
-      "enabled": true
-    },
-    {
-      "region": "یمن",
-      "topic": "رسانه‌های محور مقاومت",
-      "language": "ar",
-      "url": "https://news.google.com/rss/search?q=site%3Aalmasirah.net.ye&hl=ar&gl=YE&ceid=YE%3Aar",
-      "source": "المسیره؛ نمایه اخبار گوگل",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "محور مقاومت و تحولات منطقه",
-      "language": "ar",
-      "url": "https://news.google.com/rss/search?q=site%3Aalahednews.com.lb&hl=ar&gl=LB&ceid=LB%3Aar",
-      "source": "العهد",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "محور مقاومت و تحولات منطقه",
-      "language": "ar",
-      "url": "https://news.google.com/rss/search?q=site%3Aalmanar.com.lb&hl=ar&gl=LB&ceid=LB%3Aar",
-      "source": "المنار",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "محور مقاومت و تحولات منطقه",
-      "language": "ar",
-      "url": "https://news.google.com/rss/search?q=site%3Aalnujaba.co&hl=ar&gl=IQ&ceid=IQ%3Aar",
-      "source": "النجباء",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "محور مقاومت و تحولات منطقه",
-      "language": "ar",
-      "url": "https://news.google.com/rss/search?q=site%3At.me%2FSabrenNewss&hl=ar&gl=IQ&ceid=IQ%3Aar",
-      "source": "صابرین‌نیوز",
+      "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
+      "language": "fa",
+      "url": "https://www.isna.ir/rss",
+      "source": "ایسنا",
       "enabled": true
     },
     {
       "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
+      "language": "fa",
+      "url": "https://snn.ir/fa/rss/allnews",
+      "source": "خبرگزاری دانشجو",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
+      "language": "fa",
+      "url": "https://www.khabaronline.ir/rss",
+      "source": "خبرآنلاین",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
+      "language": "fa",
+      "url": "https://www.tabnak.ir/fa/rss/allnews",
+      "source": "تابناک",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "اخبار راهبردی و بین‌المللی",
+      "language": "fa",
+      "url": "https://www.asriran.com/fa/rss/allnews",
+      "source": "عصر ایران",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "اقتصاد بین‌الملل و تحریم‌ها",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/den_ir",
+      "source": "دنیای اقتصاد؛ کانال رسمی تلگرام",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "اقتصاد بین‌الملل و تحریم‌ها",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/eghtesadnews_com",
+      "source": "اقتصادنیوز؛ کانال رسمی تلگرام",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه و مقاومت",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/AlalamFA",
+      "source": "شبکه العالم فارسی؛ کانال رسمی",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
       "topic": "تحلیل نظامی و راهبردی",
       "language": "fa",
       "url": "https://rsshub.app/telegram/channel/dolfineiran",
@@ -374,8 +118,48 @@
       "region": "جهان",
       "topic": "تحلیل سیاسی و راهبردی",
       "language": "fa",
-      "url": "https://rsshub.app/telegram/channel/mohallell",
+      "url": "https://rsshub.app/telegram/channel/Mohallell",
       "source": "محلل؛ کانال تلگرامی",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "تحلیل نظامی و راهبردی",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/jangaavaran1390",
+      "source": "جنگاوران؛ کانال تلگرامی",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "ژئوپلیتیک و روابط بین‌الملل",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/Geopolis_ir",
+      "source": "ژئوپلیس؛ کانال تلگرامی",
+      "enabled": true
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات سیاسی و نظامی منطقه",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/Tahavolatemantaghe",
+      "source": "تحولات منطقه؛ کانال تلگرامی",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "ژئوپلیتیک و روابط بین‌الملل",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/tahlilgar_siasi",
+      "source": "تحلیلگر سیاسی؛ کانال تلگرامی",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "تحلیل نظامی و راهبردی",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/rokhdadgah_nabard",
+      "source": "رخدادگاه نبرد؛ کانال تلگرامی",
       "enabled": true
     }
   ],
@@ -474,5 +258,368 @@
     "موسیقی",
     "مسابقه ورزشی",
     "نتایج لیگ"
-  ]
+  ],
+  "verification_feeds": [
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "ar",
+      "url": "https://www.aljazeera.net/aljazeera/rss",
+      "source": "الجزیره",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "en",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "source": "الجزیره انگلیسی",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "en",
+      "url": "https://www.presstv.ir/rss",
+      "source": "پرس‌تی‌وی",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست و امنیت",
+      "language": "en",
+      "url": "https://news.google.com/rss/search?q=site%3Areuters.com%2Fworld%2Fus&hl=en-US&gl=US&ceid=US%3Aen",
+      "source": "رویترز از طریق گوگل‌نیوز",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "اروپا",
+      "topic": "سیاست و امنیت",
+      "language": "en",
+      "url": "https://www.france24.com/en/rss",
+      "source": "فرانس۲۴",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "چین",
+      "topic": "سیاست و اقتصاد",
+      "language": "en",
+      "url": "https://www.chinadaily.com.cn/rss/world_rss.xml",
+      "source": "چاینا دیلی",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "چین",
+      "topic": "سیاست و اقتصاد",
+      "language": "en",
+      "url": "https://english.news.cn/rss/worldrss.xml",
+      "source": "شینهوا",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "روسیه",
+      "topic": "سیاست و امنیت",
+      "language": "en",
+      "url": "https://tass.com/rss/v2.xml",
+      "source": "تاس",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آفریقا",
+      "topic": "تحولات قاره",
+      "language": "en",
+      "url": "https://allafrica.com/tools/headlines/rdf/world/headlines.rdf",
+      "source": "آل‌افریقا",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "سازمان‌های بین‌المللی",
+      "topic": "دیپلماسی و سازمان‌های بین‌المللی",
+      "language": "en",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "source": "سازمان ملل",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "en",
+      "url": "https://www.middleeasteye.net/rss",
+      "source": "میدل‌ایست‌آی",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "تحولات منطقه",
+      "language": "en",
+      "url": "https://www.al-monitor.com/rss",
+      "source": "المونیتور",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
+      "source": "نیویورک‌تایمز",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://feeds.npr.org/1001/rss.xml",
+      "source": "ان‌پی‌آر",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://abcnews.com/abcnews/topstories",
+      "source": "ای‌بی‌سی نیوز",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://www.cbsnews.com/latest/rss/main",
+      "source": "سی‌بی‌اس نیوز",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+      "source": "ان‌بی‌سی نیوز",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
+      "source": "فاکس‌نیوز",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://api.axios.com/feed/",
+      "source": "آکسیوس",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://rss.politico.com/politics-news.xml",
+      "source": "پولیتیکو",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://feeds.washingtonpost.com/rss/politics",
+      "source": "واشنگتن‌پست",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "آمریکا",
+      "topic": "سیاست داخلی و خارجی آمریکا",
+      "language": "en",
+      "url": "https://news.google.com/rss/search?q=site%3Aapnews.com&hl=en-US&gl=US&ceid=US%3Aen",
+      "source": "آسوشیتدپرس",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.jpost.com/rss/rssfeedsisraelnews.aspx",
+      "source": "جروزالم‌پست",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.haaretz.com/srv/israel-news-rss",
+      "source": "هاآرتص",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.timesofisrael.com/feed/",
+      "source": "تایمز آو اسرائیل",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.israelnationalnews.com/Rss.aspx",
+      "source": "آروتز شوا / اسرائیل نشنال نیوز",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.i24news.tv/en/rss",
+      "source": "آی۲۴ نیوز",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://www.israelhayom.com/feed/",
+      "source": "اسرائیل هیوم",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://worldisraelnews.com/feed/",
+      "source": "ورلد اسرائیل نیوز",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "سیاست و امنیت داخلی",
+      "language": "en",
+      "url": "https://israelnewsagency.com/feed/",
+      "source": "اسرائیل نیوز ایجنسی",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "تحولات امنیتی و جنگ غزه",
+      "language": "en",
+      "url": "https://www.jpost.com/rss/rssfeedsheadlines.aspx",
+      "source": "جروزالم‌پست؛ اخبار فوری",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "تحولات امنیتی و جنگ غزه",
+      "language": "en",
+      "url": "https://www.jpost.com/rss/israel-hamas-war",
+      "source": "جروزالم‌پست؛ جنگ غزه",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "رژیم صهیونیستی",
+      "topic": "تحولات امنیتی و جنگ غزه",
+      "language": "en",
+      "url": "https://rsshub.app/apnews/topics/israel-hamas-war",
+      "source": "آسوشیتدپرس؛ پرونده اسرائیل و غزه",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "رسانه‌های محور مقاومت",
+      "language": "en",
+      "url": "https://english.almayadeen.net/shortnews/rss",
+      "source": "المیادین انگلیسی",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "رسانه‌های محور مقاومت",
+      "language": "en",
+      "url": "https://alalam.ir/rss",
+      "source": "شبکه العالم",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "یمن",
+      "topic": "رسانه‌های محور مقاومت",
+      "language": "ar",
+      "url": "https://news.google.com/rss/search?q=site%3Aalmasirah.net.ye&hl=ar&gl=YE&ceid=YE%3Aar",
+      "source": "المسیره؛ نمایه اخبار گوگل",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "محور مقاومت و تحولات منطقه",
+      "language": "ar",
+      "url": "https://news.google.com/rss/search?q=site%3Aalahednews.com.lb&hl=ar&gl=LB&ceid=LB%3Aar",
+      "source": "العهد",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "محور مقاومت و تحولات منطقه",
+      "language": "ar",
+      "url": "https://news.google.com/rss/search?q=site%3Aalmanar.com.lb&hl=ar&gl=LB&ceid=LB%3Aar",
+      "source": "المنار",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "محور مقاومت و تحولات منطقه",
+      "language": "ar",
+      "url": "https://news.google.com/rss/search?q=site%3Aalnujaba.co&hl=ar&gl=IQ&ceid=IQ%3Aar",
+      "source": "النجباء",
+      "enabled": true,
+      "purpose": "verification_only"
+    },
+    {
+      "region": "غرب آسیا",
+      "topic": "محور مقاومت و تحولات منطقه",
+      "language": "ar",
+      "url": "https://news.google.com/rss/search?q=site%3At.me%2FSabrenNewss&hl=ar&gl=IQ&ceid=IQ%3Aar",
+      "source": "صابرین‌نیوز",
+      "enabled": true,
+      "purpose": "verification_only"
+    }
+  ],
+  "verification_policy": "منابع این بخش فقط برای راستی‌آزمایی پشت‌صحنه نگهداری می‌شوند و نباید مستقیماً منتشر یا ترجمه ماشینی شوند. تطبیق خودکار میان خبرهای فارسی و این منابع هنوز پیاده‌سازی نشده است."
 }
