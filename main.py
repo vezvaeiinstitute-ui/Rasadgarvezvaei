@@ -100,7 +100,7 @@ def editorial_headline(value):
     # Remove trailing media labels such as (+تصاویر)، (+فیلم) or (+فیلم و تصاویر).
     media_label = r"(?:تصاویر?|عکس(?:ها)?|فیلم|ویدئو|ویدیو)"
     title = re.sub(
-        rf"\s*[+(（(]?\s*{media_label}(?:\s*(?:و|،|\+)\s*{media_label})*\s*[)）]?\s*$",
+        rf"\s*\(?\s*\+?\s*{media_label}(?:\s*(?:و|،|\+)\s*{media_label})*\s*[)）]?\s*$",
         "",
         title,
         flags=re.IGNORECASE,
