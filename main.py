@@ -170,9 +170,9 @@ def channel_address():
 def send_telegram(title, lead, address):
     message = f"<b>{html.escape(title)}</b>"
     if lead:
-        message += "\\n\\n" + html.escape(lead)
+        message += "\n\n" + html.escape(lead)
     if address:
-        message += "\\n\\n" + html.escape(address)
+        message += "\n\n" + html.escape(address)
     payload = {
         "chat_id": CHAT_ID,
         "text": message,
