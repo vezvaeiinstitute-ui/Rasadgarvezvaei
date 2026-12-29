@@ -93,12 +93,21 @@ def polish_persian(value):
     return value
 
 def editorial_headline(value):
-    """Prepare a concise Persian headline without adding facts."""
+    """Prepare a clean Persian headline and remove image/video promo labels."""
     title = polish_persian(value)
-    title = re.sub(r"\s+[–—-]\s*$", "", title)
+    # RSS feeds sometimes wrap titles in Markdown bold markers.
+    title = re.sub(r"\*{1,2}|_{1,2}", "", title)
+    # Remove trailing media labels such as (+تصاویر)، (+فیلم) or (+فیلم و تصاویر).
+    media_label = r"(?:تصاویر?|عکس(?:ها)?|فیلم|ویدئو|ویدیو)"
+    title = re.sub(
+        rf"\s*[+(（(]?\s*{media_label}(?:\s*(?:و|،|\+)\s*{media_label})*\s*[)）]?\s*$",
+        "",
+        title,
+        flags=re.IGNORECASE,
+    )
+    title = re.sub(r"\s*[–—-]\s*$", "", title)
     title = re.sub(r"\s{2,}", " ", title)
-    return title
-
+    return title.strip(" ،؛:-")
 def persian_quality_ok(value):
     value = clean(value)
     if not value:
