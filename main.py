@@ -164,18 +164,7 @@ def strategic_score(title, summary, feed_cfg, config):
     return hits * 3 + source_bonus + region_bonus
 
 def channel_address():
-    response = SESSION.get(
-        f"https://api.telegram.org/bot{TOKEN}/getChat",
-        params={"chat_id": CHAT_ID},
-        timeout=20
-    )
-    response.raise_for_status()
-    result = response.json()
-    if not result.get("ok"):
-        raise RuntimeError("Telegram getChat failed")
-    username = result.get("result", {}).get("username")
-    return f"@{username}" if username else None
-
+    return "@rasadgarv"
 def send_telegram(title, lead, address):
     # Telegram HTML formatting: bold headline, marked lead, and channel handle.
     message = f"🔺️ <b>{html.escape(title)}</b>"
