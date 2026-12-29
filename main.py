@@ -89,6 +89,28 @@ def persian_quality_ok(value):
         return False
     return True
 
+def infer_region(title, summary, default_region="جهان"):
+    text = (title + " " + summary).lower()
+    rules = [
+        ("آمریکا", ["آمریکا", "ایالات متحده", "کاخ سفید", "کنگره آمریکا", "پنتاگون", "واشنگتن", "ترامپ"]),
+        ("رژیم صهیونیستی", ["رژیم صهیونیستی", "اسرائیل", "تل‌آویو", "نتانیاهو", "کنست", "ارتش اسرائیل"]),
+        ("اروپا", ["اتحادیه اروپا", "اروپا", "ناتو", "فرانسه", "آلمان", "بریتانیا", "انگلیس", "ایتالیا", "لهستان", "اسپانیا"]),
+        ("غرب آسیا", ["فلسطین", "غزه", "لبنان", "حزب‌الله", "حزب الله", "سوریه", "عراق", "یمن", "اردن", "عربستان", "قطر", "ترکیه", "ایران", "خلیج فارس"]),
+        ("چین", ["چین", "پکن", "شی جین‌پینگ", "تایوان"]),
+        ("روسیه", ["روسیه", "مسکو", "پوتین", "اوکراین"]),
+        ("آفریقا", ["آفریقا", "سودان", "لیبی", "نیجر", "مالی", "اتیوپی", "کنگو", "صومالی", "ساحل آفریقا"]),
+        ("آمریکای لاتین", ["آمریکای لاتین", "ونزوئلا", "کوبا", "برزیل", "مکزیک", "آرژانتین", "شیلی", "کلمبیا", "نیکاراگوئه"]),
+        ("سازمان‌های بین‌المللی", ["سازمان ملل", "شورای امنیت", "آژانس بین‌المللی انرژی اتمی", "دیوان بین‌المللی", "بانک جهانی", "صندوق بین‌المللی پول"])
+    ]
+    best_region = default_region
+    best_hits = 0
+    for region, terms in rules:
+        hits = sum(1 for term in terms if term in text)
+        if hits > best_hits:
+            best_region = region
+            best_hits = hits
+    return best_region
+
 def strategic_score(title, summary, feed_cfg, config):
     text = (title + " " + summary).lower()
     excluded = [x.lower() for x in config.get("exclude_keywords", [])]
@@ -176,7 +198,7 @@ def main():
                     continue
                 published_ts = time.mktime(published) if published else 0
                 candidates.append((-score, -published_ts, uid, fa_title, fa_summary or "", link,
-                                   feed_cfg.get("region", "جهان"),
+                                   infer_region(fa_title, fa_summary or "", feed_cfg.get("region", "جهان")),
                                    feed_cfg.get("topic", "بین‌الملل")))
         except Exception as exc:
             print(f"Feed error ({feed_cfg.get('url', 'unknown')}): {exc}")
