@@ -8,8 +8,6 @@ from pathlib import Path
 
 import feedparser
 import requests
-import argostranslate.package
-import argostranslate.translate
 
 ROOT = Path(__file__).parent
 STATE_DIR = ROOT / ".state"
@@ -19,8 +17,6 @@ TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "RasadPouya/1.0 (+RSS monitoring)"})
-TRANSLATORS = {}
-PACKAGE_INDEX_UPDATED = False
 
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", str(value or ""))
@@ -43,73 +39,6 @@ def item_id(entry):
         entry.get("title", "") + entry.get("published", "")
     )
     return hashlib.sha256(str(raw).encode("utf-8")).hexdigest()
-
-def get_translator(source_code):
-    global PACKAGE_INDEX_UPDATED
-    if source_code in TRANSLATORS:
-        return TRANSLATORS[source_code]
-
-    languages = argostranslate.translate.get_installed_languages()
-    source = next((lang for lang in languages if lang.code == source_code), None)
-    target = next((lang for lang in languages if lang.code == "fa"), None)
-    if source and target:
-        translation = source.get_translation(target)
-        if translation:
-            TRANSLATORS[source_code] = translation
-            return translation
-
-    if not PACKAGE_INDEX_UPDATED:
-        argostranslate.package.update_package_index()
-        PACKAGE_INDEX_UPDATED = True
-
-    available = argostranslate.package.get_available_packages()
-    package = next((p for p in available
-                    if p.from_code == source_code and p.to_code == "fa"), None)
-
-    if package is not None:
-        argostranslate.package.install_from_path(package.download())
-    elif source_code == "ar":
-        # No direct Arabic->Persian package is listed; use Argos' offline pivot via English.
-        for from_code, to_code in (("ar", "en"), ("en", "fa")):
-            pivot_package = next((p for p in available
-                                  if p.from_code == from_code and p.to_code == to_code), None)
-            if pivot_package is None:
-                print(f"Missing offline translation package: {from_code}->{to_code}")
-                TRANSLATORS[source_code] = None
-                return None
-            installed = argostranslate.translate.get_installed_languages()
-            from_installed = next((lang for lang in installed if lang.code == from_code), None)
-            to_installed = next((lang for lang in installed if lang.code == to_code), None)
-            if not (from_installed and to_installed and from_installed.get_translation(to_installed)):
-                argostranslate.package.install_from_path(pivot_package.download())
-    else:
-        print(f"No offline translation model available for {source_code}->fa; item will be held.")
-        TRANSLATORS[source_code] = None
-        return None
-
-    languages = argostranslate.translate.get_installed_languages()
-    source = next((lang for lang in languages if lang.code == source_code), None)
-    target = next((lang for lang in languages if lang.code == "fa"), None)
-    translation = source.get_translation(target) if source and target else None
-    TRANSLATORS[source_code] = translation
-    return translation
-
-def translate_to_persian(value, source_code):
-    value = clean(value)
-    if not value:
-        return ""
-    if source_code == "fa":
-        return value
-    translator = get_translator(source_code)
-    if translator is None:
-        return None
-    translated = clean(translator.translate(value))
-    if not translated:
-        return None
-    # Hold items that appear not to have been translated.
-    if re.search(r"[A-Za-z]", translated):
-        return None
-    return translated
 
 def polish_persian(value):
     """Lightweight Persian copy-editing without changing the reported facts."""
@@ -214,7 +143,9 @@ def main():
                 if uid in sent:
                     continue
                 title = clean(entry.get("title"))
-                summary = clean(entry.get("summary") or entry.get("description"))
+                summary = clean(entry.get("summary") or entry.get("description") or " ".join(
+                    part.get("value", "") for part in entry.get("content", [])
+                ))
                 link = entry.get("link", "")
                 if not title or not link.startswith(("http://", "https://")):
                     continue
@@ -227,14 +158,12 @@ def main():
                     if now - published_ts > max_age:
                         continue
 
-                fa_title = translate_to_persian(title, source_code)
-                fa_summary = translate_to_persian(summary, source_code) if summary else ""
-                if fa_title is None or (summary and fa_summary is None):
-                    print(f"Held untranslated item: {title[:100]}")
+                if source_code != "fa":
+                    print(f"Skipped non-Persian publishing feed: {feed_cfg.get('source', 'unknown')}")
                     continue
 
-                fa_title = editorial_headline(fa_title)
-                fa_summary = polish_persian(fa_summary or "")
+                fa_title = editorial_headline(title)
+                fa_summary = polish_persian(summary or "")
                 if len(fa_title) < 18 or len(fa_title) > 180 or not persian_quality_ok(fa_title):
                     print(f"Held low-quality headline: {title[:100]}")
                     continue
@@ -273,6 +202,7 @@ def main():
 
     save_state(sent.union(published_ids))
     print(f"Finished. New Persian posts: {len(published_ids)}; candidates: {len(candidates)}")
+    print(f"Verification-only feeds configured: {len(CONFIG.get('verification_feeds', []))}; automatic cross-source verification is not enabled.")
 
 if __name__ == "__main__":
     main()
