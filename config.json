@@ -22,14 +22,6 @@
       "region": "غرب آسیا",
       "topic": "تحولات منطقه",
       "language": "en",
-      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
-      "source": "بی‌بی‌سی",
-      "enabled": true
-    },
-    {
-      "region": "غرب آسیا",
-      "topic": "تحولات منطقه",
-      "language": "en",
       "url": "https://www.presstv.ir/rss",
       "source": "پرس‌تی‌وی",
       "enabled": true
@@ -78,14 +70,6 @@
       "region": "آمریکا",
       "topic": "سیاست و امنیت",
       "language": "en",
-      "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
-      "source": "بی‌بی‌سی",
-      "enabled": true
-    },
-    {
-      "region": "آمریکا",
-      "topic": "سیاست و امنیت",
-      "language": "en",
       "url": "https://news.google.com/rss/search?q=site%3Areuters.com%2Fworld%2Fus&hl=en-US&gl=US&ceid=US%3Aen",
       "source": "رویترز از طریق گوگل‌نیوز",
       "enabled": true
@@ -94,24 +78,8 @@
       "region": "اروپا",
       "topic": "سیاست و امنیت",
       "language": "en",
-      "url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
-      "source": "بی‌بی‌سی",
-      "enabled": true
-    },
-    {
-      "region": "اروپا",
-      "topic": "سیاست و امنیت",
-      "language": "en",
       "url": "https://www.france24.com/en/rss",
       "source": "فرانس۲۴",
-      "enabled": true
-    },
-    {
-      "region": "اروپا",
-      "topic": "سیاست و امنیت",
-      "language": "en",
-      "url": "https://rss.dw.com/rdf/rss-en-all",
-      "source": "دویچه‌وله",
       "enabled": true
     },
     {
@@ -147,27 +115,11 @@
       "enabled": true
     },
     {
-      "region": "آمریکای لاتین",
-      "topic": "تحولات قاره",
-      "language": "en",
-      "url": "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml",
-      "source": "بی‌بی‌سی",
-      "enabled": true
-    },
-    {
       "region": "سازمان‌های بین‌المللی",
       "topic": "دیپلماسی و سازمان‌های بین‌المللی",
       "language": "en",
       "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
       "source": "سازمان ملل",
-      "enabled": true
-    },
-    {
-      "region": "جهان",
-      "topic": "بین‌الملل",
-      "language": "en",
-      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-      "source": "بی‌بی‌سی",
       "enabled": true
     },
     {
@@ -408,6 +360,22 @@
       "language": "ar",
       "url": "https://news.google.com/rss/search?q=site%3At.me%2FSabrenNewss&hl=ar&gl=IQ&ceid=IQ%3Aar",
       "source": "صابرین‌نیوز",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "تحلیل نظامی و راهبردی",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/dolfineiran",
+      "source": "هنر جنگ؛ کانال تلگرامی",
+      "enabled": true
+    },
+    {
+      "region": "جهان",
+      "topic": "تحلیل سیاسی و راهبردی",
+      "language": "fa",
+      "url": "https://rsshub.app/telegram/channel/mohallell",
+      "source": "محلل؛ کانال تلگرامی",
       "enabled": true
     }
   ],
